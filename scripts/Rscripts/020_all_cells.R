@@ -138,12 +138,13 @@ ggsave("dotplot.pdf", path = plot_path, width = 65, height = 40, units = "mm")
 # save RDS ----
 str(seu[[]])
 seu@meta.data <- seu@meta.data %>% select(
-  orig.ident = sample_id,
+  orig.ident = sample,
   dataset,
   nCount_RNA,
   nFeature_RNA,
-  sample = sample_id,
+  sample,
   patient,
+  tissue_type,
   ACRG,
   TCGA,
   percent.mt,
@@ -153,6 +154,7 @@ seu@meta.data <- seu@meta.data %>% select(
   celltype1,
   seurat_clusters
 )
+seu@meta.data <- mutate_if(seu@meta.data, is.character, as.factor)
 str(seu[[]])
 seu[["RNA"]]$scale.data <- NULL
 seu[["RNA"]]$data <- NULL

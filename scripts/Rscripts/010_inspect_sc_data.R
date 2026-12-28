@@ -112,11 +112,12 @@ stopifnot(
 )
 
 seu@meta.data <- meta
-seu@meta.data <- mutate_if(seu@meta.data, is.character, as.factor)
-seu@meta.data <- seu@meta.data %>% rename(patient = Patient_ID)
-str(seu[[]])
-
 seu$dataset <- "OMIX013242"
+seu$tissue_type <- "T"
+seu@meta.data <- seu@meta.data %>% rename(patient = Patient_ID)
+seu@meta.data <- seu@meta.data %>% rename(sample = sample_id)
+seu@meta.data <- mutate_if(seu@meta.data, is.character, as.factor)
+str(seu[[]])
 
 # harmonize symbols ----
 seu <- harmonize_symbols(seu)
