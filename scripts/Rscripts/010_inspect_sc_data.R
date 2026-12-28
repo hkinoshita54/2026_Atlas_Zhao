@@ -117,6 +117,12 @@ seu$tissue_type <- "T"
 seu@meta.data <- seu@meta.data %>% rename(patient = Patient_ID)
 seu@meta.data <- seu@meta.data %>% rename(sample = sample_id)
 seu@meta.data <- mutate_if(seu@meta.data, is.character, as.factor)
+
+levels(seu$ACRG)[levels(seu$ACRG) == "NA"] <- NA_character_
+levels(seu$ACRG)[levels(seu$ACRG) == "EMT"] <- "MSS/EMT"
+levels(seu$ACRG)[levels(seu$ACRG) == "MSS/TP53pos"] <- "MSS/TP53+"
+levels(seu$ACRG)[levels(seu$ACRG) == "MSS/TP53neg"] <- "MSS/TP53-"
+
 str(seu[[]])
 
 # harmonize symbols ----
